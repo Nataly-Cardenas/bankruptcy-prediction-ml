@@ -79,7 +79,7 @@ The book is written to `_build/html/index.html` and uses the saved outputs. To r
 | EDA in Python | [bankruptcy-eda-python](https://github.com/Nataly-Cardenas/bankruptcy-eda-python) |
 | EDA in R | [bankruptcy-eda-r](https://github.com/Nataly-Cardenas/bankruptcy-eda-r) |
 | **Modeling** | this repository |
-| Dashboard | [DASH_VIZ](https://github.com/lauraformore/DASH_VIZ) |
+| Dashboard | [bankruptcy-dashboard-dash](https://github.com/Nataly-Cardenas/bankruptcy-dashboard-dash) |
 
 ## Authors
 
@@ -174,7 +174,7 @@ El libro queda en `_build/html/index.html` y usa las salidas guardadas. Para eje
 | EDA en Python | [bankruptcy-eda-python](https://github.com/Nataly-Cardenas/bankruptcy-eda-python) |
 | EDA en R | [bankruptcy-eda-r](https://github.com/Nataly-Cardenas/bankruptcy-eda-r) |
 | **Modelado** | este repositorio |
-| Dashboard | [DASH_VIZ](https://github.com/lauraformore/DASH_VIZ) |
+| Dashboard | [bankruptcy-dashboard-dash](https://github.com/Nataly-Cardenas/bankruptcy-dashboard-dash) |
 
 ## Autoras
 
