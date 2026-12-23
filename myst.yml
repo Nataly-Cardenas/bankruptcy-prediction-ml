@@ -128,4 +128,4 @@ site:
     # style: style/custom.css
   nav:
     - title: Repositorio
-      url: https://github.com/lauraformore/Predicci-n-de-Bancarrota-Empresarial
+      url: https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml

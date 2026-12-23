@@ -11,7 +11,7 @@ html:
   use_repository_button: true
 
 repository:
-  url: https://github.com/lauraformore/BancarrotaEmpresarial_ML
+  url: https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml
   branch: main
 
 sphinx:

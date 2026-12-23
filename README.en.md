@@ -2,63 +2,93 @@
 
 [Español](README.md) · **English**
 
-A binary classification model that estimates a company's bankruptcy risk from its financial statements, using the *Taiwanese Bankruptcy Prediction* dataset (6,819 companies and 95 financial ratios, with a very small bankrupt class).
-
 <p align="center">
-  <a href="https://lauraformore.github.io/BancarrotaEmpresarial_ML/"><img src="https://img.shields.io/badge/Read%20the%20book-2C5364?style=for-the-badge"/></a>
-  <a href="https://dashboardvisualitation.vercel.app"><img src="https://img.shields.io/badge/Dashboard-2C99B8?style=for-the-badge"/></a>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
+  <a href="https://nataly-cardenas.github.io/bankruptcy-prediction-ml/"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-prediction-ml-en.svg" width="100%" alt="Corporate bankruptcy prediction"/></a>
 </p>
 
-## Description
+<p align="center">
+  <a href="https://nataly-cardenas.github.io/bankruptcy-prediction-ml/"><img src="https://img.shields.io/badge/Read%20the%20book-0601AB?style=for-the-badge" alt="Read the book"/></a>
+  <a href="https://dashboardvisualitation.vercel.app"><img src="https://img.shields.io/badge/Dashboard-2044FA?style=for-the-badge" alt="Dashboard"/></a>
+  <a href="https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction"><img src="https://img.shields.io/badge/UCI%20data-776EFE?style=for-the-badge" alt="UCI data"/></a>
+  <img src="https://img.shields.io/badge/Python%20%C2%B7%20scikit--learn-0601AB?style=for-the-badge" alt="Python and scikit-learn"/>
+</p>
 
-The project follows an **EDA → preprocessing → model → evaluation** workflow:
+Binary classification model that estimates a company's bankruptcy risk from its financial statements. It uses the *Taiwanese Bankruptcy Prediction* dataset: **6,819 companies** listed on the Taiwan Stock Exchange (1999–2009) and **95 financial ratios**. Only 3.23% went bankrupt, so the challenge is finding the minority without ignoring it.
 
-- Percentile winsorizing, removal of the constant `Net Income Flag` variable, and standardization
-- Class imbalance handled with `class_weight='balanced'`
-- Logistic regression evaluated with a confusion matrix, ROC and Precision-Recall curves
-- Decision threshold tuning, since the costliest error here is missing a company that will go bankrupt (so **Recall** and **ROC-AUC** are prioritized)
+*The notebooks and the book are in Spanish.*
 
-## Getting started
+## Results
 
-### Prerequisites
+Logistic regression with balanced classes, measured on 1,364 test companies (44 bankrupt):
 
-Python 3.10 or later.
+| Decision threshold | Bankruptcies detected | Recall | Precision | False alarms |
+|---|:---:|:---:|:---:|:---:|
+| 0.5 (default) | 39 of 44 | 0.886 | 0.210 | 147 |
+| **0.328 (chosen)** | **40 of 44** | **0.909** | 0.154 | 219 |
 
-### Installation
+**ROC AUC: 0.948** · **Average Precision: 0.424** (a random classifier would score about 0.032).
 
-```bash
-git clone https://github.com/lauraformore/BancarrotaEmpresarial_ML.git
-cd BancarrotaEmpresarial_ML
-pip install -r requirements.txt
+The lower threshold was chosen because the costliest error is failing to flag a company that will go bankrupt. In exchange, false alarms increase. A GridSearchCV search (24 combinations, 5 folds) did not improve on this model.
+
+## Methodology
+
+```mermaid
+flowchart LR
+    A[6,819 companies<br/>95 ratios] --> B[Stratified<br/>80/20 split]
+    B --> C[EDA on<br/>train only]
+    C --> D[Winsorizing<br/>percentiles 1 and 99]
+    D --> E[Scaling]
+    E --> F[Balanced logistic<br/>regression]
+    F --> G[Threshold<br/>tuning]
 ```
 
-## Usage
+- **No data leakage:** limits and scalers are computed on the training data only.
+- **Extreme values:** capped at the 1st and 99th percentiles (1.88% of the cells).
+- **Hybrid scaling:** `RobustScaler` for 88 variables and `StandardScaler` for 5 with inconsistent scales.
+- **Imbalance:** `class_weight='balanced'` gives more weight to bankrupt companies.
 
-Open the `EDA.ipynb` and `PREPROCESAMIENTO.ipynb` notebooks, or build the book:
+## Limitations
+
+- The threshold was chosen on the test set curve, so its result may be somewhat optimistic.
+- Some ratios are near duplicates (such as the ROA versions), which makes some coefficients unstable.
+- Precision is low: it works as an early warning, not as a verdict.
+
+## Contents
+
+| File | What it contains |
+|---|---|
+| `EDA.ipynb` | Data quality, distributions, extreme values and relationship with bankruptcy |
+| `PREPROCESAMIENTO.ipynb` | Preparation, logistic regression, curves, coefficients, threshold and pipeline |
+| `train_test_split.pkl` | Train/test split used for modeling |
+| `index.md`, `_config.yml`, `_toc.yml` | Jupyter Book cover and configuration |
+
+## How to run it
+
+Python 3.10 or later is required.
 
 ```bash
+git clone https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml.git
+cd bankruptcy-prediction-ml
+pip install -r requirements.txt        # to build the book
 jupyter-book build .
 ```
 
-The output is written to `_build/html/index.html`. A GitHub Actions workflow publishes the book to GitHub Pages on every change. The notebooks and book are in Spanish.
+The book is written to `_build/html/index.html` and uses the saved outputs. To run the notebooks, also install `pandas`, `scikit-learn`, `matplotlib` and `seaborn`. `PREPROCESAMIENTO.ipynb` starts from `train_test_split.pkl`; for `EDA.ipynb`, download the [UCI data](https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction) and change the `read_csv()` path.
 
-## Full project
+## The full project
 
 | Stage | Repository |
 |---|---|
 | EDA in Python | [BancarrotaEmpresarial_VIZ](https://github.com/lauraformore/BancarrotaEmpresarial_VIZ) |
 | EDA in R | [BancarrotaEmpresarial_R](https://github.com/lauraformore/BancarrotaEmpresarial_R) |
-| Modeling | this repository |
+| **Modeling** | this repository |
 | Dashboard | [DASH_VIZ](https://github.com/lauraformore/DASH_VIZ) |
 
 ## Authors
 
-Laura Rivera and Natalý Cárdenas · Department of Mathematics, Physics and Data Science, Universidad del Norte. Course: Data Visualization and Machine Learning.
+- **Laura Rivera** · [GitHub](https://github.com/lauraformore)
+- **Natalý Cárdenas** · [GitHub](https://github.com/Nataly-Cardenas)
 
-Data: [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction).
+Department of Mathematics, Physics and Data Science, Universidad del Norte. Course: Data Visualization and Machine Learning. Originally published at [lauraformore/BancarrotaEmpresarial_ML](https://github.com/lauraformore/BancarrotaEmpresarial_ML).
 
-## License
-
-Distributed under the MIT License. See [`LICENSE`](LICENSE).
+Distributed under the [MIT license](LICENSE).
