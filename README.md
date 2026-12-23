@@ -78,7 +78,7 @@ El libro queda en `_build/html/index.html` y usa las salidas guardadas. Para eje
 | Etapa | Repositorio |
 |---|---|
 | EDA en Python | [bankruptcy-eda-python](https://github.com/Nataly-Cardenas/bankruptcy-eda-python) |
-| EDA en R | [BancarrotaEmpresarial_R](https://github.com/lauraformore/BancarrotaEmpresarial_R) |
+| EDA en R | [bankruptcy-eda-r](https://github.com/Nataly-Cardenas/bankruptcy-eda-r) |
 | **Modelado** | este repositorio |
 | Dashboard | [DASH_VIZ](https://github.com/lauraformore/DASH_VIZ) |
 

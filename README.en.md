@@ -80,7 +80,7 @@ The book is written to `_build/html/index.html` and uses the saved outputs. To r
 | Stage | Repository |
 |---|---|
 | EDA in Python | [bankruptcy-eda-python](https://github.com/Nataly-Cardenas/bankruptcy-eda-python) |
-| EDA in R | [BancarrotaEmpresarial_R](https://github.com/lauraformore/BancarrotaEmpresarial_R) |
+| EDA in R | [bankruptcy-eda-r](https://github.com/Nataly-Cardenas/bankruptcy-eda-r) |
 | **Modeling** | this repository |
 | Dashboard | [DASH_VIZ](https://github.com/lauraformore/DASH_VIZ) |
 
