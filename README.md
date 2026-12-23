@@ -1,6 +1,100 @@
 # Predicción de bancarrota empresarial · Modelado
 
-**Español** · [English](README.en.md)
+<details>
+<summary><b>🇬🇧 Read in English</b></summary>
+<br>
+
+**Corporate Bankruptcy Prediction · Modeling**
+
+
+<p align="center">
+  <a href="https://nataly-cardenas.github.io/bankruptcy-prediction-ml/"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-prediction-ml-en.svg" width="100%" alt="Corporate bankruptcy prediction"/></a>
+</p>
+
+<p align="center">
+  <a href="https://nataly-cardenas.github.io/bankruptcy-prediction-ml/"><img src="https://img.shields.io/badge/Read%20the%20book-0601AB?style=for-the-badge" alt="Read the book"/></a>
+  <a href="https://dashboardvisualitation.vercel.app"><img src="https://img.shields.io/badge/Dashboard-2044FA?style=for-the-badge" alt="Dashboard"/></a>
+  <a href="https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction"><img src="https://img.shields.io/badge/UCI%20data-776EFE?style=for-the-badge" alt="UCI data"/></a>
+  <img src="https://img.shields.io/badge/Python%20%C2%B7%20scikit--learn-0601AB?style=for-the-badge" alt="Python and scikit-learn"/>
+</p>
+
+Binary classification model that estimates a company's bankruptcy risk from its financial statements. It uses the *Taiwanese Bankruptcy Prediction* dataset: **6,819 companies** listed on the Taiwan Stock Exchange (1999–2009) and **95 financial ratios**. Only 3.23% went bankrupt, so the challenge is finding the minority without ignoring it.
+
+*The notebooks and the book are in Spanish.*
+
+## Results
+
+Logistic regression with balanced classes, measured on 1,364 test companies (44 bankrupt):
+
+| Decision threshold | Bankruptcies detected | Recall | Precision | False alarms |
+|---|:---:|:---:|:---:|:---:|
+| 0.5 (default) | 39 of 44 | 0.886 | 0.210 | 147 |
+| **0.328 (chosen)** | **40 of 44** | **0.909** | 0.154 | 219 |
+
+**ROC AUC: 0.948** · **Average Precision: 0.424** (a random classifier would score about 0.032).
+
+The lower threshold was chosen because the costliest error is failing to flag a company that will go bankrupt. In exchange, false alarms increase. A GridSearchCV search (24 combinations, 5 folds) did not improve on this model.
+
+## Methodology
+
+**Steps:** 6,819 companies and 95 ratios → stratified 80/20 split → EDA on train only → winsorizing (1st and 99th percentiles) → scaling → balanced logistic regression → threshold tuning.
+
+- **No data leakage:** limits and scalers are computed on the training data only.
+- **Extreme values:** capped at the 1st and 99th percentiles (1.88% of the cells).
+- **Hybrid scaling:** `RobustScaler` for 88 variables and `StandardScaler` for 5 with inconsistent scales.
+- **Imbalance:** `class_weight='balanced'` gives more weight to bankrupt companies.
+
+## Limitations
+
+- The threshold was chosen on the test set curve, so its result may be somewhat optimistic.
+- Some ratios are near duplicates (such as the ROA versions), which makes some coefficients unstable.
+- Precision is low: it works as an early warning, not as a verdict.
+
+## Contents
+
+| File | What it contains |
+|---|---|
+| `EDA.ipynb` | Data quality, distributions, extreme values and relationship with bankruptcy |
+| `PREPROCESAMIENTO.ipynb` | Preparation, logistic regression, curves, coefficients, threshold and pipeline |
+| `train_test_split.pkl` | Train/test split used for modeling |
+| `index.md`, `_config.yml`, `_toc.yml` | Jupyter Book cover and configuration |
+
+## How to run it
+
+Python 3.10 or later is required.
+
+```bash
+git clone https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml.git
+cd bankruptcy-prediction-ml
+pip install -r requirements.txt        # to build the book
+jupyter-book build .
+```
+
+The book is written to `_build/html/index.html` and uses the saved outputs. To run the notebooks, also install `pandas`, `scikit-learn`, `matplotlib` and `seaborn`. `PREPROCESAMIENTO.ipynb` starts from `train_test_split.pkl`; for `EDA.ipynb`, download the [UCI data](https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction) and change the `read_csv()` path.
+
+## The full project
+
+| Stage | Repository |
+|---|---|
+| EDA in Python | [bankruptcy-eda-python](https://github.com/Nataly-Cardenas/bankruptcy-eda-python) |
+| EDA in R | [bankruptcy-eda-r](https://github.com/Nataly-Cardenas/bankruptcy-eda-r) |
+| **Modeling** | this repository |
+| Dashboard | [DASH_VIZ](https://github.com/lauraformore/DASH_VIZ) |
+
+## Authors
+
+- **Laura Rivera** · [GitHub](https://github.com/lauraformore)
+- **Natalý Cárdenas** · [GitHub](https://github.com/Nataly-Cardenas)
+
+Department of Mathematics, Physics and Data Science, Universidad del Norte. Course: Data Visualization and Machine Learning. Originally published at [lauraformore/BancarrotaEmpresarial_ML](https://github.com/lauraformore/BancarrotaEmpresarial_ML).
+
+Distributed under the [MIT license](LICENSE).
+
+</details>
+
+<details open>
+<summary><b>🇪🇸 Español</b></summary>
+<br>
 
 <p align="center">
   <a href="https://nataly-cardenas.github.io/bankruptcy-prediction-ml/"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-prediction-ml.svg" width="100%" alt="Predicción de bancarrota empresarial"/></a>
@@ -90,3 +184,5 @@ El libro queda en `_build/html/index.html` y usa las salidas guardadas. Para eje
 Departamento de Matemáticas, Física y Ciencia de Datos, Universidad del Norte. Asignatura: Visualización de Datos y Machine Learning. Publicado originalmente en [lauraformore/BancarrotaEmpresarial_ML](https://github.com/lauraformore/BancarrotaEmpresarial_ML).
 
 Distribuido bajo la [licencia MIT](LICENSE).
+
+</details>
